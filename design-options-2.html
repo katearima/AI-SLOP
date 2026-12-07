@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Reality Lab — style options, round 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,800;6..96,900&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&family=Pirata+One&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "IBM Plex Sans", system-ui, sans-serif; background: #d9dbe0; color: #111; padding: 28px 20px 60px; }
+  .intro { max-width: 1500px; margin: 0 auto 22px; }
+  .intro h1 { font: 500 28px/1.2 "Space Grotesk", sans-serif; letter-spacing: -0.02em; }
+  .intro p { color: #4a4f5a; margin-top: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1500px; margin: 0 auto; }
+  @media (max-width: 1200px) { .grid { grid-template-columns: 1fr; max-width: 720px; } }
+  .opt { border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px -18px rgb(0 0 0 / .45); display: flex; flex-direction: column; background: #fff; }
+  .label { padding: 12px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; background: #fff; border-bottom: 1px solid #e3e5e9; font-size: 13px; color: #555; }
+  .label b { font: 600 16px "Space Grotesk", sans-serif; color: #111; }
+  .rec { background: #111; color: #fff; padding: 2px 9px; border-radius: 4px; font-size: 11px; }
+  .page { flex: 1; overflow: hidden; }
+  .notes { padding: 14px 16px 18px; border-top: 1px solid #e3e5e9; font-size: 13.5px; line-height: 1.55; color: #333; background: #fff; }
+  .notes li { margin-left: 18px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes blink { to { visibility: hidden; } }
+  @keyframes sweep { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes dash { to { stroke-dashoffset: -40; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  .ticker { overflow: hidden; white-space: nowrap; }
+  .ticker > div { display: inline-block; animation: marquee 28s linear infinite; }
+
+  /* ───────── A · Dystopian lab (current direction) ───────── */
+  .A { background: #f4f5f7; color: #0d1016; font-family: "IBM Plex Sans"; position: relative; }
+  .A .bench { background-image: radial-gradient(rgb(13 16 22 / .09) 1px, transparent 1px); background-size: 20px 20px; }
+  .A nav { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid #dde0e6; font-size: 13px; }
+  .A .logo { font: 600 14px "Space Grotesk"; display: flex; align-items: center; gap: 7px; margin-right: auto; }
+  .A .logo i { width: 18px; height: 18px; background: #0d1016; border-radius: 5px; display: inline-block; position: relative; }
+  .A .logo i::after { content: ""; position: absolute; width: 5px; height: 5px; background: #c6f432; left: 6.5px; bottom: 3px; }
+  .A nav a { padding: 5px 9px; border-radius: 7px; color: #363c48; }
+  .A nav a.on { background: #0d1016; color: #fff; }
+  .A .live { font: 11px "IBM Plex Mono"; color: #5a6170; display: flex; align-items: center; gap: 5px; margin-right: 8px; }
+  .A .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #12a150; animation: blink 1.4s steps(2, start) infinite; }
+  .A .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10px; padding: 22px 16px 16px; align-items: center; }
+  .A .eyebrow { font: 12px "IBM Plex Mono"; color: #2a25c9; } .A .eyebrow span { color: #5a6170; }
+  .A h2 { font: 500 30px/1.06 "Space Grotesk"; letter-spacing: -0.035em; margin: 8px 0 10px; }
+  .A .flag { background: linear-gradient(transparent 12%, #e4fb8a 12%, #e4fb8a 88%, transparent 88%); }
+  .A p { font-size: 13.5px; line-height: 1.6; color: #363c48; }
+  .A .btns { display: flex; gap: 8px; margin-top: 14px; }
+  .A .b1 { background: #3b36f5; color: #fff; border-radius: 10px; padding: 9px 14px; font-size: 12.5px; font-weight: 500; }
+  .A .b2 { border: 1px solid #b9bec8; background: #fff; border-radius: 10px; padding: 9px 14px; font-size: 12.5px; font-weight: 500; }
+  .A .radar { aspect-ratio: 1; position: relative; }
+  .A .radar svg { width: 100%; height: 100%; }
+  .A .beam { transform-origin: 100px 100px; animation: spin 6s linear infinite; }
+  .A .flow { stroke-dasharray: 6 6; animation: dash 2s linear infinite; }
+  .A .ticker { background: #0d1016; color: #e9ecf2; font: 11.5px "IBM Plex Mono"; padding: 8px 0; }
+  .A .ticker b { color: #ff5a1f; font-weight: 500; margin: 0 6px 0 22px; }
+  .A .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 18px; }
+  .A .card { background: #fff; border: 1px solid #dde0e6; border-radius: 14px; padding: 12px; position: relative; overflow: hidden; box-shadow: 0 8px 24px -16px rgb(13 16 22 / .18); }
+  .A .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, rgb(59 54 245 / .08) 49%, rgb(59 54 245 / .16) 50%, transparent 51%); animation: sweep 5s ease-in-out infinite; }
+  .A .tag { font: 500 10.5px "IBM Plex Mono"; padding: 2px 6px; border-radius: 4px; background: #e6e5fe; color: #2a25c9; display: inline-block; }
+  .A .tag.d { background: #def5e7; color: #0b6b35; }
+  .A .card h3 { font: 600 14px/1.25 "Space Grotesk"; margin: 7px 0 4px; letter-spacing: -0.01em; }
+  .A .card p { font-size: 12px; }
+  .A .redact { background: #0d1016; color: transparent; border-radius: 2px; }
+
+  /* ───────── B · Broadsheet (Miranda-style) ───────── */
+  .B { background: #e2dedb; color: #1d1d1b; font-family: "Source Serif 4", serif; font-weight: 300; }
+  .B nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 16px; border-bottom: 1px solid #1d1d1b; font-size: 14px; }
+  .B nav .r { justify-self: end; display: flex; gap: 12px; }
+  .B nav .c { font-size: 16px; }
+  .B .banner { background: #1d1d1b; color: #e2dedb; padding: 14px 10px 4px; overflow: hidden; }
+  .B .banner h2 { font: 900 92px/.74 "Bodoni Moda", serif; letter-spacing: -0.07em; text-transform: uppercase; white-space: nowrap; }
+  .B .banner small { display: flex; justify-content: space-between; font: 300 12px "Source Serif 4"; border-top: 1px solid #69645f; margin-top: 10px; padding-top: 6px; color: #cdc6be; }
+  .B .three { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 12px; padding: 16px; align-items: center; }
+  .B .img { aspect-ratio: 3/4; background: #cdc6be; position: relative; overflow: hidden; }
+  .B .img svg { width: 100%; height: 100%; }
+  .B .mid { text-align: center; }
+  .B .mid h3 { font: 800 38px/.86 "Bodoni Moda", serif; letter-spacing: -0.05em; }
+  .B .mid p { font-size: 14px; line-height: 1.3; margin-top: 8px; }
+  .B .mid a { display: inline-block; margin-top: 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+  .B .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 16px 18px; }
+  .B .proj h4 { font-weight: 400; font-size: 16px; margin: 7px 0 3px; display: flex; gap: 6px; align-items: center; }
+  .B .new { background: #c03f13; color: #e2dedb; font-size: 10px; padding: 1px 5px; border-radius: 2.88px; font-weight: 400; }
+  .B .proj p { font-size: 13px; line-height: 1.27; }
+  .B .proj .meta { color: #69645f; font-size: 12px; margin-top: 4px; }
+  .B .thumb { aspect-ratio: 4/3; background: #cdc6be; box-shadow: rgb(29 29 27 / .2) -4px 4px 6px; }
+
+  /* ───────── C · Dystopian broadsheet ───────── */
+  .C { background: #e4e2de; color: #161615; font-family: "Source Serif 4", serif; position: relative; }
+  .C nav { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; border-bottom: 2px solid #161615; font: 11px "IBM Plex Mono"; text-transform: lowercase; }
+  .C nav .c { font: 400 22px "Pirata One", serif; text-transform: none; letter-spacing: .01em; }
+  .C nav .live { display: flex; align-items: center; gap: 5px; }
+  .C nav .live::before { content: ""; width: 6px; height: 6px; background: #d23c0f; border-radius: 50%; animation: blink 1.4s steps(2, start) infinite; }
+  .C .dateline { display: flex; justify-content: space-between; font: 11px "IBM Plex Mono"; padding: 5px 16px; border-bottom: 1px solid #161615; color: #4c4a46; }
+  .C .banner { background: #161615; color: #e4e2de; padding: 16px 12px 10px; position: relative; overflow: hidden; }
+  .C .banner::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 3px, rgb(255 255 255 / .035) 3px 4px); pointer-events: none; }
+  .C .banner h2 { font: 900 50px/.84 "Bodoni Moda", serif; letter-spacing: -0.05em; }
+  .C .banner h2 em { font: 400 54px "Pirata One"; font-style: normal; letter-spacing: 0; color: #ff6a33; }
+  .C .stamp { position: absolute; right: 14px; top: 14px; border: 2px solid #ff6a33; color: #ff6a33; font: 500 11px "IBM Plex Mono"; padding: 4px 8px; transform: rotate(-8deg); border-radius: 3px; }
+  .C .banner p { font: 400 13.5px/1.55 "IBM Plex Sans"; color: #c9c6c0; margin-top: 10px; max-width: 38ch; }
+  .C .btns { display: flex; gap: 8px; margin-top: 12px; }
+  .C .b1 { background: #e4e2de; color: #161615; padding: 8px 13px; font: 500 12px "IBM Plex Sans"; border-radius: 3px; }
+  .C .b2 { border: 1px solid #6b6862; color: #e4e2de; padding: 7px 12px; font: 500 12px "IBM Plex Sans"; border-radius: 3px; }
+  .C .ticker { border-bottom: 1px solid #161615; font: 11.5px "IBM Plex Mono"; padding: 7px 0; }
+  .C .ticker b { color: #b8350c; font-weight: 500; margin: 0 6px 0 22px; }
+  .C .cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0; padding: 0 16px 18px; }
+  .C .col { padding: 14px 14px 0 0; }
+  .C .col + .col { border-left: 1px solid #161615; padding: 14px 0 0 14px; }
+  .C .kicker { font: 500 10.5px "IBM Plex Mono"; color: #b8350c; }
+  .C .col h3 { font: 800 24px/.95 "Bodoni Moda", serif; letter-spacing: -0.035em; margin: 6px 0 8px; }
+  .C .col p { font: 400 13px/1.6 "IBM Plex Sans"; color: #3a3935; }
+  .C .redact { background: #161615; color: transparent; }
+  .C .item { border-top: 1px solid #b7b3ac; padding: 8px 0; }
+  .C .item:first-of-type { border-top: 0; }
+  .C .item h4 { font: 600 14px/1.25 "Source Serif 4"; }
+  .C .item span { font: 10.5px "IBM Plex Mono"; color: #5a5852; }
+  .C .badge { font: 500 10px "IBM Plex Mono"; background: #161615; color: #e4e2de; padding: 1px 5px; border-radius: 2px; }
+  .C .badge.o { background: #d23c0f; }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>Round 2: three directions with motion</h1>
+    <p>Each preview uses real lab content and is animated (scanning radar, incident ticker, blinking status). All are light, readable pages.</p>
+  </div>
+  <div class="grid">
+
+    <!-- A -->
+    <section class="opt">
+      <div class="label"><b>A · Dystopian lab</b><span>Clinical, tech, monitored</span></div>
+      <div class="page A">
+        <nav><span class="logo"><i></i>AI Reality Lab</span><span class="live">lab online</span><a class="on">Scenarios</a><a>Futures</a><a>Learn</a></nav>
+        <div class="hero bench">
+          <div>
+            <div class="eyebrow"><span>// </span>interactive AI literacy</div>
+            <h2>AI is already making <span class="flag">decisions</span>. Learn to question them.</h2>
+            <p>Play out realistic scenarios, watch consequences spread, and check every claim against its <span class="redact">sources</span> sources.</p>
+            <div class="btns"><span class="b1">Start a scenario</span><span class="b2">Incident log</span></div>
+          </div>
+          <div class="radar">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <defs><linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#3b36f5" stop-opacity="0"/><stop offset="1" stop-color="#3b36f5" stop-opacity=".22"/></linearGradient></defs>
+              <circle cx="100" cy="100" r="90" fill="none" stroke="#b9bec8" stroke-width=".7"/>
+              <circle cx="100" cy="100" r="60" fill="none" stroke="#b9bec8" stroke-width=".7" stroke-dasharray="2 4"/>
+              <circle cx="100" cy="100" r="30" fill="none" stroke="#b9bec8" stroke-width=".7"/>
+              <g class="beam"><path d="M100 100 L190 90 A90 90 0 0 1 185 130 Z" fill="url(#bm)"/></g>
+              <path class="flow" d="M100 100 C120 120 150 150 185 170" stroke="#3b36f5" stroke-width="1.6" fill="none"/>
+              <path class="flow" d="M100 100 C130 95 160 80 190 70" stroke="#ff5a1f" stroke-width="1.6" fill="none"/>
+              <path class="flow" d="M100 100 C90 130 95 160 105 192" stroke="#0891b2" stroke-width="1.6" fill="none"/>
+              <g fill="#0d1016"><circle cx="40" cy="50" r="2"/><circle cx="55" cy="40" r="2"/><circle cx="48" cy="62" r="2"/><circle cx="150" cy="40" r="2"/><circle cx="160" cy="55" r="2"/><circle cx="35" cy="140" r="2"/><circle cx="50" cy="150" r="2"/></g>
+              <circle cx="100" cy="100" r="9" fill="#0d1016"/><rect x="97.5" y="101" width="5" height="5" fill="#c6f432"/>
+            </svg>
+          </div>
+        </div>
+        <div class="ticker"><div><b>■ INCIDENT</b>16 Jul 2026 · AI agents break into Hugging Face<b>■ INCIDENT</b>Jun 2023 · Lawyers sanctioned for invented citations<b>■ INCIDENT</b>Jan 2024 · Deepfake call steals $25M<b>■ INCIDENT</b>16 Jul 2026 · AI agents break into Hugging Face<b>■ INCIDENT</b>Jun 2023 · Lawyers sanctioned for invented citations<b>■ INCIDENT</b>Jan 2024 · Deepfake call steals $25M</div></div>
+        <div class="cards">
+          <div class="card"><span class="tag">◇ hypothetical</span><h3>The open model dilemma</h3><p>Release the weights, or keep them closed?</p></div>
+          <div class="card"><span class="tag d">● documented</span><h3>Fake citations in court</h3><p>Mata v. Avianca, June 2023.</p></div>
+        </div>
+      </div>
+      <ul class="notes"><li>Cold white, indigo actions, hazard orange incidents</li><li>Radar sweep, scanlines, live ticker</li><li>Modern and techy; easiest to read</li></ul>
+    </section>
+
+    <!-- B -->
+    <section class="opt">
+      <div class="label"><b>B · Broadsheet</b><span>Your Miranda reference, as-is</span></div>
+      <div class="page B">
+        <nav><span>Est. 2026</span><span class="c">The AI Reality Lab</span><span class="r"><span>Index</span><span>☰</span></span></nav>
+        <div class="banner"><h2>Reality</h2><small><span>Scenarios · Incidents · Futures</span><span>Vol. I — December 2026</span></small></div>
+        <div class="three">
+          <div class="img"><svg viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#cdc6be"/><circle cx="45" cy="52" r="26" fill="none" stroke="#1d1d1b" stroke-width="1"/><path d="M45 26 V78 M19 52 H71" stroke="#1d1d1b" stroke-width=".6"/><circle cx="45" cy="52" r="5" fill="#c03f13"/></svg></div>
+          <div class="mid"><h3>Who decides the future?</h3><p>Realistic scenarios, documented incidents and branching futures of artificial intelligence.</p><a>Begin reading</a></div>
+          <div class="img"><svg viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#cdc6be"/><path d="M10 110 L45 20 L80 110" fill="none" stroke="#1d1d1b" stroke-width="1"/><path d="M45 20 V70 L25 110 M45 70 L65 110" stroke="#1d1d1b" stroke-width=".6" fill="none"/></svg></div>
+        </div>
+        <div class="row">
+          <div class="proj"><div class="thumb"></div><h4>The open model dilemma <span class="new">NEW</span></h4><p>Release the weights, or keep them closed?</p><div class="meta">Investigation · 25 min</div></div>
+          <div class="proj"><div class="thumb"></div><h4>Fake citations</h4><p>Lawyers sanctioned in Mata v. Avianca.</p><div class="meta">Documented · June 2023</div></div>
+          <div class="proj"><div class="thumb"></div><h4>Cloned voice</h4><p>A call from family that isn't.</p><div class="meta">Hypothetical · 12 min</div></div>
+        </div>
+      </div>
+      <ul class="notes"><li>Warm parchment, giant crushed serif headlines</li><li>Single ember-orange stamp accent</li><li>Beautiful and editorial; lighter on "tech"</li></ul>
+    </section>
+
+    <!-- C -->
+    <section class="opt">
+      <div class="label"><b>C · Dystopian broadsheet</b><span class="rec">Best match for "dystopian"</span></div>
+      <div class="page C">
+        <nav><span>est. 2026 · no login</span><span class="c">The Reality Ledger</span><span class="live">live</span></nav>
+        <div class="dateline"><span>Sunday, 6 December 2026</span><span>19 simulations · 17 incidents on file</span></div>
+        <div class="banner">
+          <span class="stamp">UNVERIFIED FUTURE</span>
+          <h2>The machines <em>decide</em> now.</h2>
+          <p>Rehearse the AI future before it arrives. Make the calls, watch the fallout, and check every claim against the record.</p>
+          <div class="btns"><span class="b1">Open a case file</span><span class="b2">Read the incident log</span></div>
+        </div>
+        <div class="ticker"><div><b>■ FILED</b>AI agents break into Hugging Face — 16 Jul 2026<b>■ FILED</b>Deepfake video call steals $25M — Jan 2024<b>■ FILED</b>Chatbot's refund promise binds Air Canada — Feb 2024<b>■ FILED</b>AI agents break into Hugging Face — 16 Jul 2026<b>■ FILED</b>Deepfake video call steals $25M — Jan 2024<b>■ FILED</b>Chatbot's refund promise binds Air Canada — Feb 2024</div></div>
+        <div class="cols">
+          <div class="col"><div class="kicker">◇ hypothetical · case 001</div><h3>Release the model, or bury it?</h3><p>You run an AI lab. Your new model can find software flaws. Every option has a cost the <span class="redact">public</span> public will pay.</p></div>
+          <div class="col">
+            <div class="item"><span class="badge">● documented</span><h4>Lawyers sanctioned for invented cases</h4><span>Jun 2023 · New York</span></div>
+            <div class="item"><span class="badge o">▲ forecast</span><h4>Will AI cause a major attack by 2027?</h4><span>no published estimate</span></div>
+          </div>
+        </div>
+      </div>
+      <ul class="notes"><li>Newspaper from a surveillance future: ink banners, blackletter masthead</li><li>Orange "case stamp", redactions, scanlines, live wire ticker</li><li>Readable sans body; most distinctive and on-theme</li></ul>
+    </section>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+// Static constant (no user input) inlined in <head> to apply saved preferences before first paint.
+/** Runs before first paint (inlined in <head>) so there is no theme flash. */
+export const PREFS_SCRIPT = `(function(){try{var p=JSON.parse(localStorage.getItem('arl:prefs')||'{}');var d=document.documentElement;var t=p.theme||'light';var dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=dark?'dark':'light';if(p.reading)d.dataset.reading='on';if(p.size&&p.size!=='md')d.dataset.size=p.size;if(p.motion&&p.motion!=='system')d.dataset.motion=p.motion;}catch(e){}})();`;
